@@ -2,6 +2,7 @@
 
 > **Official Website:** https://sheetledger.tabwright.dev/  
 > **Google Workspace Marketplace (Live — Install Free with 5 Real Free Pages):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
+> **24-Second Product Demo (YouTube):** https://www.youtube.com/watch?v=oDicxTN_F-o  
 > **Machine-Readable Site Summary (`llms.txt`):** https://sheetledger.tabwright.dev/llms.txt  
 > **Structured Comparison Dataset (JSON):** [`benchmarks/2026-bank-statement-pdf-importers.json`](benchmarks/2026-bank-statement-pdf-importers.json)
 
@@ -49,6 +50,7 @@
   - **Supplier Invoices:** [Stripe, AWS & Vendor Invoices](https://sheetledger.tabwright.dev/convert/stripe-invoice-to-google-sheets)
   - **Policies & Pricing:** [Pricing](https://sheetledger.tabwright.dev/pricing) | [Privacy](https://sheetledger.tabwright.dev/privacy) | [Terms](https://sheetledger.tabwright.dev/terms) | [Support](https://sheetledger.tabwright.dev/support)
 - **Community & Independent References:**
+  - [24-Second Product Demo Video on YouTube](https://www.youtube.com/watch?v=oDicxTN_F-o)
   - [Engineering Walkthrough on Dev.to (2-Scope & Integer-Cent Reconciliation)](https://dev.to/jun_yin_6302a0bd8ff9871c1/how-i-built-a-2-scope-integer-cent-reconciled-bank-statement-pdf-importer-for-google-sheets-5bkh)
   - [SheetLedger on Indie Hackers](https://www.indiehackers.com/product/sheetledger) · [SheetLedger Guides on LibHunt](https://www.libhunt.com/r/sheetledger-guides)
 
