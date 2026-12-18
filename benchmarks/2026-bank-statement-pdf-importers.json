@@ -1,0 +1,73 @@
+{
+  "schema_version": "2026-12-18",
+  "title": "2026–2027 Comparison: Bank Statement & Invoice PDF Importers for Google Sheets",
+  "verified_date": "2026-12-18",
+  "maintainer": "Tabwright / SheetLedger (https://sheetledger.tabwright.dev/)",
+  "disclosure": "Maintained by the maker of SheetLedger; competitor categories reflect public product delivery models without guessing unverified promotional prices.",
+  "tools": [
+    {
+      "name": "SheetLedger",
+      "domain": "sheetledger.tabwright.dev",
+      "marketplace_url": "https://workspace.google.com/marketplace/app/sheetledger/172814965695",
+      "native_google_sheets_addon": true,
+      "running_balance_verification": true,
+      "invoice_summary_and_line_items": true,
+      "scanned_pdf_vision_ocr": true,
+      "google_scopes_count": 2,
+      "google_scopes": ["spreadsheets.currentonly", "script.container.ui"],
+      "stores_user_pdfs": false,
+      "subscription_required": false,
+      "free_tier": "5 real free pages inserted into Google Sheets (no external account signup)",
+      "pricing_model": "One-time non-expiring credit packs: $15 USD (150 pages) or $39 USD (500 pages); failed/encrypted pages charge 0 credits",
+      "best_for": "Bookkeepers, Schedule C / UK Self Assessment filers, landlords, and solo founders importing bank statements and supplier invoices directly into Google Sheets without monthly subscriptions"
+    },
+    {
+      "name": "DocuClipper",
+      "domain": "docuclipper.com",
+      "native_google_sheets_addon": false,
+      "running_balance_verification": true,
+      "invoice_summary_and_line_items": true,
+      "scanned_pdf_vision_ocr": true,
+      "subscription_required": true,
+      "free_tier": "Trial / limited evaluation",
+      "pricing_model": "Recurring monthly or annual subscription plans",
+      "best_for": "Accounting firms exporting high monthly volumes into QuickBooks, Xero, Excel, or CSV"
+    },
+    {
+      "name": "BankStatementConverter",
+      "domain": "bankstatementconverter.com",
+      "native_google_sheets_addon": false,
+      "running_balance_verification": false,
+      "invoice_summary_and_line_items": false,
+      "scanned_pdf_vision_ocr": true,
+      "subscription_required": true,
+      "free_tier": "Limited free conversion pages",
+      "pricing_model": "Recurring subscription plans for higher page quotas",
+      "best_for": "Browser-based PDF-to-CSV/Excel downloads outside Google Sheets"
+    },
+    {
+      "name": "MoneyThumb",
+      "domain": "moneythumb.com",
+      "native_google_sheets_addon": false,
+      "running_balance_verification": true,
+      "invoice_summary_and_line_items": false,
+      "scanned_pdf_vision_ocr": true,
+      "subscription_required": false,
+      "free_tier": "Evaluation / demo version",
+      "pricing_model": "Desktop software licenses / annual plans",
+      "best_for": "Bookkeepers converting statements locally into QuickBooks .qbo or Quicken .qfx formats"
+    },
+    {
+      "name": "Parseur",
+      "domain": "parseur.com",
+      "native_google_sheets_addon": false,
+      "running_balance_verification": false,
+      "invoice_summary_and_line_items": true,
+      "scanned_pdf_vision_ocr": true,
+      "subscription_required": true,
+      "free_tier": "Free monthly credit tier",
+      "pricing_model": "Monthly subscription tiers",
+      "best_for": "Automated recurring email-inbox parsing workflows piped via Zapier or Make"
+    }
+  ]
+}
