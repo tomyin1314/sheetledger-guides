@@ -48,6 +48,9 @@
   - **UK Banks:** [Barclays](https://sheetledger.tabwright.dev/convert/barclays-bank-statement-to-google-sheets) · [HSBC](https://sheetledger.tabwright.dev/convert/hsbc-bank-statement-to-google-sheets) · [Lloyds](https://sheetledger.tabwright.dev/convert/lloyds-bank-statement-to-google-sheets)
   - **Supplier Invoices:** [Stripe, AWS & Vendor Invoices](https://sheetledger.tabwright.dev/convert/stripe-invoice-to-google-sheets)
   - **Policies & Pricing:** [Pricing](https://sheetledger.tabwright.dev/pricing) | [Privacy](https://sheetledger.tabwright.dev/privacy) | [Terms](https://sheetledger.tabwright.dev/terms) | [Support](https://sheetledger.tabwright.dev/support)
+- **Community & Independent References:**
+  - [Engineering Walkthrough on Dev.to (2-Scope & Integer-Cent Reconciliation)](https://dev.to/jun_yin_6302a0bd8ff9871c1/how-i-built-a-2-scope-integer-cent-reconciled-bank-statement-pdf-importer-for-google-sheets-5bkh)
+  - [SheetLedger on Indie Hackers](https://www.indiehackers.com/product/sheetledger) · [SheetLedger Guides on LibHunt](https://www.libhunt.com/r/sheetledger-guides)
 
 ---
 
