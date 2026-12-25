@@ -1,22 +1,24 @@
-# SheetLedger Guides — Reconciled Bank Statement & Invoice PDF Importer for Google Sheets™
+# SheetLedger Guides — Reconciled PDF Bank Statement & Invoice Converter (Web + Google Sheets™)
 
-> **Official Website:** https://sheetledger.tabwright.dev/  
-> **Google Workspace Marketplace (Live — Install Free with 5 Real Free Pages):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
+> **Instant Browser Converter (Zero Install · Zero Signup · 0-Credit Live Sample + 5 Free Pages):** https://sheetledger.tabwright.dev/  
+> **Google Workspace Marketplace Add-on (Native Google Sheets™ Sidebar):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
+> **Free 2027 US Schedule C & UK Self Assessment Templates (`.xlsx`):** https://sheetledger.tabwright.dev/templates  
 > **24-Second Product Demo (YouTube):** https://www.youtube.com/watch?v=oDicxTN_F-o  
 > **Machine-Readable Site Summary (`llms.txt`):** https://sheetledger.tabwright.dev/llms.txt  
 > **Structured Comparison Dataset (JSON):** [`benchmarks/2026-bank-statement-pdf-importers.json`](benchmarks/2026-bank-statement-pdf-importers.json)
 
-**SheetLedger** is a native Google Sheets™ Editor Add-on built for bookkeepers, landlords, freelancers, and small business owners who want to import multi-page PDF bank statements, credit card statements, and supplier invoices directly into Google Sheets™—**with automatic integer-cent running-balance verification and zero monthly subscriptions**.
+**SheetLedger** converts multi-page PDF bank statements, credit card statements, and supplier invoices into reconciled spreadsheets—either **instantly in your browser** (exporting styled Excel `.xlsx`, CSV, QuickBooks Online CSV, Xero CSV, or TSV with zero install and zero signup) or **natively inside Google Sheets™** via our 2-scope Editor Add-on, **with automatic integer-cent running-balance verification and zero monthly subscriptions**.
 
 ---
 
 ## Why SheetLedger?
 
-1. **Deterministic Running-Balance Reconciliation:** Every monetary amount is verified in integer cents (`previous_balance + amount === current_balance`). Ascending and descending statements are auto-detected, cross-file duplicates are caught, and any mismatched row lands in Google Sheets highlighted amber (`REVIEW`) before you close the month.
-2. **Native Google Sheets Output (Not a Broken CSV Dump):** Writes clean typed columns (`Date`, `Description`, `Debit`, `Credit`, `Amount`, `Balance`, `Currency`, `Status`, `Audit Note`), live `=SUM()` footers, and automatic formula-injection escaping (`=`, `+`, `-`, `@`).
-3. **Digital + Scanned PDFs & Supplier Invoices:** Works on both text-based bank PDFs and image-only/scanned PDFs (AI Vision + balance check), plus Stripe, AWS, Cloudflare, and supplier invoices (Summary or Line-Item view).
-4. **Strictly 2 Minimal Google Scopes & Zero Data Storage:** Requests only `spreadsheets.currentonly` and `script.container.ui`—never asks for Google Drive, Gmail, email address, or other spreadsheets. Stateless backend stores zero PDFs or financial rows.
-5. **No Monthly Subscriptions:** Every install includes **5 real free pages** inserted directly into Google Sheets (no external account signup). Need a full tax year? Buy a **non-expiring one-time credit pack**: **$15 USD for 150 pages** or **$39 USD for 500 pages**. Failed or encrypted pages deduct 0 credits.
+1. **Instant No-Install Browser Converter + Native Google Sheets™ Add-on:** Test a 0-credit interactive 2-page sample statement (with an intentional `-$10.00` balance error) right on [sheetledger.tabwright.dev](https://sheetledger.tabwright.dev/), drop your own PDFs with 5 real free pages and zero account signup, or install the native Google Sheets™ sidebar for recurring monthly bookkeeping.
+2. **Deterministic Running-Balance Reconciliation:** Every monetary amount is verified in integer cents (`previous_balance + amount === current_balance`). Ascending and descending statements are auto-detected, cross-file duplicates are caught, and any mismatched row lands highlighted amber (`REVIEW`) before you close the month.
+3. **Accounting-Ready Exports (Excel `.xlsx`, QuickBooks Online, Xero, CSV & Sheets):** Exports zero-dependency styled Excel workbooks (frozen headers, amber `REVIEW` rows, native `=SUM()` / multi-currency `=SUMIF()` footers), QuickBooks Online 3-column CSV and Xero CSV with date/sign/currency preflight checks, plus formula-injection escaping (`=`, `+`, `-`, `@`).
+4. **Digital + Scanned PDFs, Multi-Language CJK & Supplier Invoices:** Works on text-based and scanned PDFs (AI Vision + balance check, full 168-file CMap support for Simplified/Traditional Chinese, Japanese, and Korean), plus Stripe, AWS, Cloudflare, and vendor invoices (Summary or 14-column Line-Item view).
+5. **Strictly 2 Minimal Google Scopes & Zero Data Storage:** The Google Sheets™ add-on requests only `spreadsheets.currentonly` and `script.container.ui`—never asks for Google Drive, Gmail, email address, or other spreadsheets. Stateless backend stores zero PDFs or financial rows.
+6. **No Monthly Subscriptions:** Start with **5 real free pages** (web converter or Google Sheets™, no credit card). Need a full tax year? Buy a **non-expiring one-time credit pack**: **$15 USD for 150 pages** or **$39 USD for 500 pages** (Creem keys work across both Web & Google Sheets™). Failed or encrypted pages deduct 0 credits.
 
 ---
 
@@ -26,7 +28,7 @@
 
 | Tool | Delivery Format | Running-Balance Verification | Pricing Model | Best Fit |
 |---|---|---|---|---|
-| **[SheetLedger](https://sheetledger.tabwright.dev/)** | **Native Google Sheets™ sidebar add-on** ([GWM Listing](https://workspace.google.com/marketplace/app/sheetledger/172814965695)) | **Yes** — deterministic integer-cent check + amber `REVIEW` flags + cross-file duplicate check + live `=SUM()` | **5 free pages**; **$15 (150 pages)** or **$39 (500 pages)** one-time non-expiring packs (**no subscription**) | Bookkeepers, Schedule C / UK Self Assessment filers, landlords & solo founders working directly in Google Sheets |
+| **[SheetLedger](https://sheetledger.tabwright.dev/)** | **Instant no-install browser converter** (Excel `.xlsx`, CSV, QuickBooks CSV, Xero CSV, TSV) **+ Native Google Sheets™ add-on** ([GWM Listing](https://workspace.google.com/marketplace/app/sheetledger/172814965695)) | **Yes** — deterministic integer-cent check + amber `REVIEW` flags + cross-file duplicate check + live `=SUM()` / `=SUMIF()` | **0-credit live sample + 5 free pages**; **$15 (150 pages)** or **$39 (500 pages)** one-time non-expiring packs (**no subscription**) | Bookkeepers, Schedule C / UK Self Assessment filers, landlords & solo founders exporting to Excel, QuickBooks, Xero, or Google Sheets |
 | **DocuClipper** (`docuclipper.com`) | External web app -> CSV / Excel / QuickBooks / Xero export | Reconciliation features inside web dashboard | Recurring monthly/annual subscription plans | Accounting firms exporting high monthly volumes into QuickBooks / Xero desktop workflows |
 | **BankStatementConverter** (`bankstatementconverter.com`) | External web app -> CSV / Excel download | Focused on PDF-to-CSV/Excel extraction | Free limited pages + recurring subscription tiers | Occasional CSV downloads when you do not work inside Google Sheets |
 | **MoneyThumb** (`moneythumb.com`) | Desktop software (Windows/Mac) -> QBO / QFX / CSV | Desktop reconciliation & QuickBooks integration | Desktop license / annual plans | Bookkeepers converting directly to QuickBooks `.qbo` / Quicken `.qfx` files locally |
@@ -50,8 +52,9 @@
   - **Supplier Invoices:** [Stripe, AWS & Vendor Invoices](https://sheetledger.tabwright.dev/convert/stripe-invoice-to-google-sheets)
   - **Policies & Pricing:** [Pricing](https://sheetledger.tabwright.dev/pricing) | [Privacy](https://sheetledger.tabwright.dev/privacy) | [Terms](https://sheetledger.tabwright.dev/terms) | [Support](https://sheetledger.tabwright.dev/support)
 - **Community & Independent References:**
-  - **Software Directories:** [G2](https://www.g2.com/products/sheetledger/reviews) · [Capterra](https://www.capterra.com/p/10317775/SheetLedger/) · [GetApp](https://www.getapp.com/all-software/a/sheetledger/) · [Software Advice](https://www.softwareadvice.com/product/825322-SheetLedger/)
+  - **Software Directories:** [ToolMango (Verified Maker)](https://toolmango.com/tools/sheetledger) · [Product Hunt](https://www.producthunt.com/products/sheetledger) · [G2](https://www.g2.com/products/sheetledger/reviews) · [Capterra](https://www.capterra.com/p/10317775/SheetLedger/) · [GetApp](https://www.getapp.com/all-software/a/sheetledger/) · [Software Advice](https://www.softwareadvice.com/product/825322-SheetLedger/)
   - [24-Second Product Demo Video on YouTube](https://www.youtube.com/watch?v=oDicxTN_F-o)
+  - [Engineering Deep-Dive on Dev.to (Zero-Dependency Styled `.xlsx` + Browser PDF Reconciliation & 18 Audit Fixes)](https://dev.to/jun_yin_6302a0bd8ff9871c1/zero-dependency-styled-xlsx-browser-pdf-bank-reconciliation-in-typescript-and-18-bugs-an-5eo9)
   - [Engineering Walkthrough on Dev.to (2-Scope & Integer-Cent Reconciliation)](https://dev.to/jun_yin_6302a0bd8ff9871c1/how-i-built-a-2-scope-integer-cent-reconciled-bank-statement-pdf-importer-for-google-sheets-5bkh)
   - [SheetLedger on Indie Hackers](https://www.indiehackers.com/product/sheetledger) · [SheetLedger Guides on LibHunt](https://www.libhunt.com/r/sheetledger-guides)
 
