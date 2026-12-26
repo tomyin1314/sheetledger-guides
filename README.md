@@ -1,6 +1,7 @@
 # SheetLedger Guides — Reconciled PDF Bank Statement & Invoice Converter (Web + Google Sheets™)
 
 > **Instant Browser Converter (Zero Install · Zero Signup · 0-Credit Live Sample + 5 Free Pages):** https://sheetledger.tabwright.dev/  
+> **AppSumo Launch Deal ($49 One-Time · 2,000 Non-Expiring Pages, Stack up to 5 Codes):** https://appsumo.com/pl/1T9ddfvNshm  
 > **Google Workspace Marketplace Add-on (Native Google Sheets™ Sidebar):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
 > **Free 2027 US Schedule C & UK Self Assessment Templates (`.xlsx`):** https://sheetledger.tabwright.dev/templates  
 > **24-Second Product Demo (YouTube):** https://www.youtube.com/watch?v=oDicxTN_F-o  
@@ -53,7 +54,7 @@
   - **Policies & Pricing:** [Pricing](https://sheetledger.tabwright.dev/pricing) | [Privacy](https://sheetledger.tabwright.dev/privacy) | [Terms](https://sheetledger.tabwright.dev/terms) | [Support](https://sheetledger.tabwright.dev/support)
 - **Community & Independent References:**
   - **Interactive Help:** [Get help with SheetLedger (Free Stepthrough AI Tutor)](https://learn.ynteractive.com/tutor?tool=sheetledger)
-  - **Software Directories & Deals:** [AppSumo](https://appsumo.com/products/sheetledger/) · [Stepthrough](https://learn.ynteractive.com/content/ai-tools/finance-accounting#tool-sheetledger) · [AI Tools for Accounting](https://www.aitoolsforaccounting.com/tools/sheetledger/) · [ToolMango (Verified Maker)](https://toolmango.com/tools/sheetledger) · [Product Hunt](https://www.producthunt.com/products/sheetledger) · [G2](https://www.g2.com/products/sheetledger/reviews) · [Capterra](https://www.capterra.com/p/10317775/SheetLedger/) · [GetApp](https://www.getapp.com/all-software/a/sheetledger/) · [Software Advice](https://www.softwareadvice.com/product/825322-SheetLedger/)
+  - **Software Directories & Deals:** [AppSumo](https://appsumo.com/pl/1T9ddfvNshm) · [Stepthrough](https://learn.ynteractive.com/content/ai-tools/finance-accounting#tool-sheetledger) · [AI Tools for Accounting](https://www.aitoolsforaccounting.com/tools/sheetledger/) · [ToolMango (Verified Maker)](https://toolmango.com/tools/sheetledger) · [Product Hunt](https://www.producthunt.com/products/sheetledger) · [G2](https://www.g2.com/products/sheetledger/reviews) · [Capterra](https://www.capterra.com/p/10317775/SheetLedger/) · [GetApp](https://www.getapp.com/all-software/a/sheetledger/) · [Software Advice](https://www.softwareadvice.com/product/825322-SheetLedger/)
   - [24-Second Product Demo Video on YouTube](https://www.youtube.com/watch?v=oDicxTN_F-o)
   - [Engineering Deep-Dive on Dev.to (Zero-Dependency Styled `.xlsx` + Browser PDF Reconciliation & 18 Audit Fixes)](https://dev.to/jun_yin_6302a0bd8ff9871c1/zero-dependency-styled-xlsx-browser-pdf-bank-reconciliation-in-typescript-and-18-bugs-an-5eo9)
   - [Engineering Walkthrough on Dev.to (2-Scope & Integer-Cent Reconciliation)](https://dev.to/jun_yin_6302a0bd8ff9871c1/how-i-built-a-2-scope-integer-cent-reconciled-bank-statement-pdf-importer-for-google-sheets-5bkh)
