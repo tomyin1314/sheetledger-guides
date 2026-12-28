@@ -1,6 +1,7 @@
 # SheetLedger Guides — Reconciled PDF Bank Statement & Invoice Converter (Web + Google Sheets™)
 
 > **Instant Browser Converter (Zero Install · Zero Signup · 0-Credit Live Sample + 5 Free Pages):** https://sheetledger.tabwright.dev/  
+> **GitHub Pages Benchmark Mirror:** https://tomyin1314.github.io/sheetledger-guides/  
 > **AppSumo Launch Deal ($49 One-Time · 2,000 Non-Expiring Pages, Stack up to 5 Codes):** https://appsumo.com/pl/1T9ddfvNshm  
 > **Google Workspace Marketplace Add-on (Native Google Sheets™ Sidebar):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
 > **Free 2027 US Schedule C & UK Self Assessment Templates (`.xlsx`):** https://sheetledger.tabwright.dev/templates  
@@ -39,9 +40,13 @@
 
 ## Guides & References
 
+- **[DocuClipper vs MoneyThumb vs Google Sheets Add-Ons for Schedule C & UK Self Assessment (2026–2027)](docs/docuclipper-vs-moneythumb-schedule-c-uk-self-assessment.md)**
+- **[Extracting Scanned Supplier PDF Invoices into Google Sheets with Automatic Total Checks (2026–2027)](docs/scanned-supplier-invoices-to-google-sheets-total-checks.md)**
 - **[DocuClipper & BankStatementConverter Alternatives for Google Sheets (2026–2027 Guide)](docs/docuclipper-and-bankstatementconverter-alternatives-2026.md)**
 - **[2027 Tax Season & UK Self Assessment Guide: Import 12 Months of Bank Statement PDFs into Google Sheets](docs/tax-season-bank-statement-pdf-to-google-sheets-guide.md)**
 - **Web Guides on `sheetledger.tabwright.dev`:**
+  - [Bank Statement PDF Converters Compared (2026)](https://sheetledger.tabwright.dev/convert/bank-statement-converters-compared)
+  - [DocuClipper vs MoneyThumb vs Google Sheets Add-Ons](https://sheetledger.tabwright.dev/convert/docuclipper-vs-moneythumb-google-sheets)
   - [DocuClipper Alternative for Google Sheets](https://sheetledger.tabwright.dev/convert/docuclipper-alternative-google-sheets)
   - [BankStatementConverter Alternative for Google Sheets](https://sheetledger.tabwright.dev/convert/bankstatementconverter-alternative-google-sheets)
   - [US 2027 Tax Season Bank Statements to Google Sheets](https://sheetledger.tabwright.dev/convert/tax-season-bank-statements-google-sheets)
@@ -59,6 +64,12 @@
   - [Engineering Deep-Dive on Dev.to (Zero-Dependency Styled `.xlsx` + Browser PDF Reconciliation & 18 Audit Fixes)](https://dev.to/jun_yin_6302a0bd8ff9871c1/zero-dependency-styled-xlsx-browser-pdf-bank-reconciliation-in-typescript-and-18-bugs-an-5eo9)
   - [Engineering Walkthrough on Dev.to (2-Scope & Integer-Cent Reconciliation)](https://dev.to/jun_yin_6302a0bd8ff9871c1/how-i-built-a-2-scope-integer-cent-reconciled-bank-statement-pdf-importer-for-google-sheets-5bkh)
   - [SheetLedger on Indie Hackers](https://www.indiehackers.com/product/sheetledger) · [SheetLedger Guides on LibHunt](https://www.libhunt.com/r/sheetledger-guides)
+
+---
+
+## Entity Disambiguation
+
+**SheetLedger for Google Sheets** (`https://sheetledger.tabwright.dev/`, Google Workspace Marketplace App `172814965695`, published by Tabwright) is a PDF bank statement and supplier invoice importer for Google Sheets™ and web browsers. It is unrelated to third-party Android expense-tracker mobile apps named SheetLedger (`com.hardsetlabs.sheetledger`, `com.king011.apps.sheetledger`).
 
 ---
 
