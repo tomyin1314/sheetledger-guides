@@ -1,6 +1,8 @@
 # SheetLedger Guides — Reconciled PDF Bank Statement & Invoice Converter (Web + Google Sheets™)
 
 > **Instant Browser Converter (Zero Install · Zero Signup · 0-Credit Live Sample + 5 Free Pages):** https://sheetledger.tabwright.dev/  
+> **Free Browser-Local Accounting Micro-Tools (.QBO Fixer · CSV to QBO/Xero · 12-Month Gap Audit):** https://tomyin1314.github.io/sheetledger-guides/tools/  
+> **7 Synthetic Bookkeeper Test PDFs & Planted-Trap Answer Key:** [`sample-pdfs/SAMPLE_PDF_ANSWER_KEY.md`](sample-pdfs/SAMPLE_PDF_ANSWER_KEY.md)  
 > **GitHub Pages Benchmark Mirror:** https://tomyin1314.github.io/sheetledger-guides/  
 > **AppSumo Launch Deal ($49 One-Time · 2,000 Non-Expiring Pages, Stack up to 5 Codes):** https://appsumo.com/pl/1T9ddfvNshm  
 > **Google Workspace Marketplace Add-on (Native Google Sheets™ Sidebar):** https://workspace.google.com/marketplace/app/sheetledger/172814965695  
@@ -21,6 +23,35 @@
 4. **Digital + Scanned PDFs, Multi-Language CJK & Supplier Invoices:** Works on text-based and scanned PDFs (AI Vision + balance check, full 168-file CMap support for Simplified/Traditional Chinese, Japanese, and Korean), plus Stripe, AWS, Cloudflare, and vendor invoices (Summary or 14-column Line-Item view).
 5. **Strictly 2 Minimal Google Scopes & Zero Data Storage:** The Google Sheets™ add-on requests only `spreadsheets.currentonly` and `script.container.ui`—never asks for Google Drive, Gmail, email address, or other spreadsheets. Stateless backend stores zero PDFs or financial rows.
 6. **No Monthly Subscriptions:** Start with **5 real free pages** (web converter or Google Sheets™, no credit card). Need a full tax year? Buy a **non-expiring one-time credit pack**: **$15 USD for 150 pages** or **$39 USD for 500 pages** (Creem keys work across both Web & Google Sheets™). Failed or encrypted pages deduct 0 credits.
+
+---
+
+## Free Browser-Local Accounting Micro-Tools (0 Bytes Uploaded · No Signup)
+
+Run deterministic QuickBooks, Xero, and tax-season preflight checks **100% locally in your browser** (zero server uploads, zero trackers, works offline):
+
+| Free Local Tool | What It Solves | Live Tool Link |
+|---|---|---|
+| **Free Accounting Tools Hub** | Overview & workflow decision matrix comparing free `.QBO`/`.CSV` local utilities vs. PDF reconciliation | https://tomyin1314.github.io/sheetledger-guides/tools/ |
+| **QuickBooks `.QBO` & `.OFX` Error Checker & 1-Click Fixer** | Fixes `"Unable to verify financial institution"` (missing `<INTU.BID>`), `OL-222` raw `&` / torn 32-char entities, duplicate `<FITID>` silent drops, and `<STMTRS>` vs `<CCSTMTRS>` wrappers | https://tomyin1314.github.io/sheetledger-guides/tools/qbo-ofx-error-checker-and-fixer.html |
+| **Raw Bank CSV to QuickBooks Online & Xero Normalizer** | Strips bank metadata headers, resolves `DD/MM` vs `MM/DD` & Dec→Jan rollovers to ISO `YYYY-MM-DD`, flips inverted credit-card signs, and exports QBO 3-col, QBO 4-col, and Xero 6-col CSVs | https://tomyin1314.github.io/sheetledger-guides/tools/bank-csv-to-quickbooks-xero-converter.html |
+| **12-Month Tax-Season Statement Completeness & Gap Checker** | Audits multi-account `.QBO`/`.OFX`/`.CSV` folders or summary tables for missing months, `>1-day` date gaps, custom-export overlaps, penny balance handoff breaks, and drafts a 1-click client request email | https://tomyin1314.github.io/sheetledger-guides/tools/tax-season-bank-statement-completeness-checker.html |
+
+---
+
+## 7 Synthetic Bookkeeper Reconciliation Test PDFs (Planted-Trap Suite)
+
+Test SheetLedger—or benchmark any accounting PDF converter—with 7 synthetic, zero-PII bank & credit-card statement PDFs covering 6 real-world US, UK, Canadian, and Australian reconciliation traps. Full expected row-by-row output: **[`sample-pdfs/SAMPLE_PDF_ANSWER_KEY.md`](sample-pdfs/SAMPLE_PDF_ANSWER_KEY.md)** ([`sample-pdfs/answer-key.json`](sample-pdfs/answer-key.json)).
+
+| # | 1-Click Sample PDF Download | Region / CCY | Planted Accounting Trap |
+|---|---|---|---|
+| `01` | [01-uk-barclays-2page-missing-fee-trap.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/01-uk-barclays-2page-missing-fee-trap.pdf) | UK · `GBP` (2 pages) | Unprinted `-£18.50` bank service charge between Page 1 close (`£2,840.00`) and Page 2 Row 1 (`£2,766.50`) |
+| `02` | [02-us-chase-sapphire-dec2026-jan2027-rollover.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/02-us-chase-sapphire-dec2026-jan2027-rollover.pdf) | US · `USD` (1 page) | Jan 4, 2027 closing statement with yearless `12/28..01/03` dates (tests Dec 2026 vs Dec 2027 tax-year rollover) |
+| `03` | [03-ca-td-ocr-balance-typo-localization.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/03-ca-td-ocr-balance-typo-localization.pdf) | CA · `CAD` (1 page) | Single-row `+$10.00` printed balance slip (`$1,760.00` vs `$1,750.00`) localized without mutating transaction amounts |
+| `04` | [04-au-commbank-overdraft-drcr-reversal.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/04-au-commbank-overdraft-drcr-reversal.pdf) | AU · `AUD` (1 page) | Australian `DD/MM/YYYY` (`01/07/2026`), `$0.00` opening, `$15.00 DR` overdraft, fee reversal, and `A$1,420.00 CR` close |
+| `05` | [05-us-wellsfargo-checks-and-qbo-export.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/05-us-wellsfargo-checks-and-qbo-export.pdf) | US · `USD` (1 page) | Raw SGML-breaking ampersands (`AT&T`, `B&H PHOTO & VIDEO`) + cleared check numbers `#1084` and `#1085` |
+| `06a` | [06a-uk-monzo-dec-statement.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/06a-uk-monzo-dec-statement.pdf) | UK · `GBP` (1 page) | Twin legitimate `£2.80` `TFL TRAVEL CHG` Tube fares on `31/12/2026` with distinct running balances |
+| `06b` | [06b-uk-monzo-jan-overlap-export.pdf](https://tomyin1314.github.io/sheetledger-guides/sample-pdfs/06b-uk-monzo-jan-overlap-export.pdf) | UK · `GBP` (1 page) | Overlapping custom export starting `31/12/2026` repeating the `£1,969.40` TFL row across files (`DUPLICATE` flag test) |
 
 ---
 

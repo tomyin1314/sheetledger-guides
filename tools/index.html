@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Accounting Tools for QuickBooks &amp; Xero | SheetLedger</title>
+  <meta name="description" content="Browser-local accounting utilities for QuickBooks and Xero: repair OL-222 .QBO errors, normalize messy bank CSVs, and audit 12-month statement gaps.">
+  <link rel="canonical" href="https://tomyin1314.github.io/sheetledger-guides/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Accounting Tools for QuickBooks &amp; Xero | SheetLedger">
+  <meta property="og:description" content="Browser-local accounting utilities for QuickBooks and Xero: repair OL-222 .QBO errors, normalize messy bank CSVs, and audit 12-month statement gaps.">
+  <meta property="og:url" content="https://tomyin1314.github.io/sheetledger-guides/tools/">
+  <link rel="stylesheet" href="./assets/css/microtools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SheetLedger Guides",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Local Accounting Tools",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SheetLedger Free Browser-Local Accounting Micro-Tools Suite",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/sheetledger-guides/tools/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://sheetledger.tabwright.dev/"
+        },
+        "featureList": [
+          "QuickBooks .QBO / .OFX Web Connect OL-222, INTU.BID, and duplicate FITID local fixer",
+          "Messy bank CSV to QuickBooks Online 3/4-column and Xero 6-column converter",
+          "12-month tax-season bank statement completeness, date-gap, and penny balance handoff auditor"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do these free QuickBooks and Xero tools upload my bank files to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every micro-tool in this suite runs 100% locally inside your browser tab using deterministic JavaScript ES modules. Zero bytes leave your computer, there are no analytics trackers or external CDNs, and every page continues working even if you disconnect from Wi-Fi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use these free CSV/QBO tools versus SheetLedger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use these free browser-local tools whenever your bank still lets you download digital .QBO, .OFX, or .CSV files that fail QuickBooks or Xero validation, or when checking whether you have all 12 monthly statements. Use SheetLedger when you only have multi-page PDF bank statements, scanned paper statements, or supplier PDF invoices that require deterministic integer-cent running-balance extraction into Excel, Google Sheets, QuickBooks, or Xero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which accounting import formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The suite outputs OFX 1.02 SGML Web Connect (.QBO) for QuickBooks Desktop and Online, QuickBooks Online 3-column signed CSV (Date,Description,Amount), QuickBooks Online 4-column split CSV (Date,Description,Credit,Debit), Xero official 6-column bank statement CSV (*Date,*Amount,Payee,Description,Reference,Check Number), and tax workpaper audit CSVs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Browser-Local Execution &middot; 0 Bytes Uploaded &middot; Zero AI Tokens</span>
+      <span>Maintained by <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Tabwright (SheetLedger)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">SL</span>
+        <span>SheetLedger Tools</span>
+        <span class="brand-sub">Offline Bookkeeping Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html" aria-current="page">All Tools</a>
+        <a href="./qbo-ofx-error-checker-and-fixer.html">.QBO / .OFX Fixer</a>
+        <a href="./bank-csv-to-quickbooks-xero-converter.html">CSV to QBO &amp; Xero</a>
+        <a href="./tax-season-bank-statement-completeness-checker.html">12-Month Gap Audit</a>
+        <a href="#sample-pdfs">Sample Test PDFs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/sheetledger-guides/">SheetLedger Guides</a>
+      <span>/</span>
+      <span>Free Local Accounting Tools</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free Tax-Season Bookkeeping Suite &middot; No Signup</span>
+      <h1>Zero-Upload Local Utilities for QuickBooks, Xero &amp; Tax Workpapers</h1>
+      <p class="hero-lead">
+        Three deterministic browser-local utilities built for CPAs, bookkeepers, Schedule C filers, and UK Self Assessment taxpayers. Inspect and repair broken <code>.QBO</code> Web Connect downloads, normalize messy raw bank CSVs, and verify 12-month statement completeness with <strong>zero server uploads</strong>.
+      </p>
+    </section>
+
+    <section class="tool-grid" aria-label="Available free accounting tools">
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-pass">Tool 01 &middot; Web Connect (.QBO / .OFX)</span>
+          <h2><a href="./qbo-ofx-error-checker-and-fixer.html">QuickBooks .QBO &amp; .OFX Error Inspector &amp; 1-Click Fixer</a></h2>
+          <p>Diagnose opaque QuickBooks Desktop and Online Web Connect rejections with exact line numbers and download a clean OFX 1.02 <code>.QBO</code> file.</p>
+          <ul class="feature-list">
+            <li>Fixes <em>"Unable to verify financial institution"</em> (missing <code>&lt;INTU.BID&gt;</code>)</li>
+            <li>Eliminates <code>OL-222</code> raw <code>&amp;</code> crashes &amp; torn 32-char <code>&lt;NAME&gt;</code> entities</li>
+            <li>Disambiguates duplicate <code>&lt;FITID&gt;</code>s that QuickBooks silently skips</li>
+            <li>1-click <code>&lt;STMTRS&gt;</code> checking vs <code>&lt;CCSTMTRS&gt;</code> credit-card switch</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./qbo-ofx-error-checker-and-fixer.html">Open .QBO / .OFX Error Fixer &rarr;</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-pass">Tool 02 &middot; CSV Preflight &amp; Conversion</span>
+          <h2><a href="./bank-csv-to-quickbooks-xero-converter.html">Raw Bank CSV to QuickBooks Online &amp; Xero Normalizer</a></h2>
+          <p>Turn messy US, UK, EU, CA, and AU bank or card CSV exports into upload-ready QuickBooks Online and Xero templates.</p>
+          <ul class="feature-list">
+            <li>Auto-strips metadata headers, UTF-8 BOM, and multiline <code>\n</code> breaks</li>
+            <li>Resolves <code>DD/MM</code> vs <code>MM/DD</code>, <code>DD.MM.YYYY</code>, and yearless Dec&rarr;Jan rollovers</li>
+            <li>1-click <strong>Invert Credit-Card Signs</strong> + integer-cent running-balance check</li>
+            <li>Exports QBO 3-col, QBO 4-col, and Xero 6-col CSVs with formula escaping</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./bank-csv-to-quickbooks-xero-converter.html">Open CSV Normalizer &rarr;</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-pass">Tool 03 &middot; 12-Month Pre-Reconciliation</span>
+          <h2><a href="./tax-season-bank-statement-completeness-checker.html">12-Month Tax-Season Statement Completeness &amp; Gap Checker</a></h2>
+          <p>Drop client <code>.QBO</code>/<code>.OFX</code>/<code>.CSV</code> files or paste a quick statement summary table to audit full-year coverage across accounts.</p>
+          <ul class="feature-list">
+            <li>Visual <code>Jan</code>&ndash;<code>Dec</code> (or custom fiscal year) matrix per bank/card account</li>
+            <li>Catches missing months, &gt;1-day gaps, overlapping exports, and duplicates</li>
+            <li>Verifies penny-level closing-to-opening balance handoffs</li>
+            <li>1-click <strong>Client Missing-Statements Email</strong> &amp; Audit CSV workpaper</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./tax-season-bank-statement-completeness-checker.html">Open 12-Month Gap Checker &rarr;</a>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="decision-matrix-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="decision-matrix-heading">Decision Matrix: Free Browser-Local Utilities vs. SheetLedger PDF Converter</h2>
+        <span class="badge badge-warn">Workflow Guide</span>
+      </div>
+      <p style="margin-top:0;color:var(--ink-secondary);font-size:0.9375rem;">
+        Banks typically restrict live CSV and <code>.QBO</code> downloads to the most recent 90 days to 18 months. Use the table below to pick the fastest, lowest-cost tool for the files sitting on your desk:
+      </p>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Source Document Type</th>
+              <th>Primary Bottleneck</th>
+              <th>Recommended Tool</th>
+              <th>Cost &amp; Privacy Model</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Broken <code>.QBO</code> or <code>.OFX</code> file</strong></td>
+              <td><code>OL-222</code> crash, missing <code>INTU.BID</code>, duplicate <code>FITID</code> drops, wrong credit-card wrapper</td>
+              <td><a href="./qbo-ofx-error-checker-and-fixer.html">Tool 1: Local .QBO / .OFX Fixer</a></td>
+              <td>100% Free &middot; 0 bytes uploaded</td>
+            </tr>
+            <tr>
+              <td><strong>Raw bank or credit-card <code>.CSV</code></strong></td>
+              <td>Preamble lines, <code>DD/MM</code> vs <code>MM/DD</code> swaps, EU <code>1.234,56</code> decimals, inverted card signs</td>
+              <td><a href="./bank-csv-to-quickbooks-xero-converter.html">Tool 2: CSV to QBO &amp; Xero Normalizer</a></td>
+              <td>100% Free &middot; 0 bytes uploaded</td>
+            </tr>
+            <tr>
+              <td><strong>Folder of monthly statements (<code>2026</code> / fiscal year)</strong></td>
+              <td>Missing April PDF, custom-range overlap, or penny discrepancy between Aug close and Sep open</td>
+              <td><a href="./tax-season-bank-statement-completeness-checker.html">Tool 3: 12-Month Completeness Checker</a></td>
+              <td>100% Free &middot; 0 bytes uploaded</td>
+            </tr>
+            <tr>
+              <td><strong>Digital Multi-Page Bank Statement PDFs</strong> (older historical months where CSV/QBO expired)</td>
+              <td>Multi-line descriptions, page-break table splits, verifying zero dropped rows before QBO/Xero import</td>
+              <td><a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027"><strong>SheetLedger</strong> (Browser &amp; Google Sheets&trade;)</a></td>
+              <td>0-credit live sample + 5 free pages; $15 / 150 pages one-time (no subscription)</td>
+            </tr>
+            <tr>
+              <td><strong>Scanned Paper Statements, CJK Statements &amp; Supplier PDF Invoices</strong> (Stripe, AWS, vendors)</td>
+              <td>OCR digit slips (<code>$18.90</code> vs <code>$189.00</code>) that must be caught by integer-cent balance checks</td>
+              <td><a href="https://workspace.google.com/marketplace/app/sheetledger/172814965695"><strong>SheetLedger for Google Sheets&trade;</strong></a></td>
+              <td>Strictly 2 minimal Google scopes &middot; Zero stored financial rows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="sample-pdfs" aria-labelledby="sample-pdfs-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="sample-pdfs-heading">7 Synthetic Bookkeeper Reconciliation Test PDFs (Planted-Trap Suite)</h2>
+        <span class="badge badge-pass">1-Click Download &middot; Zero Real PII</span>
+      </div>
+      <p style="margin-top:0;color:var(--ink-secondary);font-size:0.9375rem;">
+        Benchmark any PDF bank statement converter against realistic US, UK, Canadian, and Australian bookkeeping traps. Every PDF is 100% synthetic and watermarked for reconciliation testing &mdash; compare your output row-for-row against our <a href="../sample-pdfs/SAMPLE_PDF_ANSWER_KEY.html"><strong>Full Reconciliation Answer Key</strong></a> (<a href="../sample-pdfs/answer-key.json"><code>answer-key.json</code></a>) or test them directly on <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=sample_pdfs&amp;utm_campaign=q1_tax_2027">SheetLedger Web Workbench</a>.
+      </p>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Synthetic Sample PDF (1-Click Download)</th>
+              <th>Region / CCY</th>
+              <th>Planted Bookkeeping Trap Tested</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">01</td>
+              <td><a href="../sample-pdfs/01-uk-barclays-2page-missing-fee-trap.pdf"><code>01-uk-barclays-2page-missing-fee-trap.pdf</code></a></td>
+              <td class="mono">UK &middot; GBP (2p)</td>
+              <td>Unprinted <code>-&pound;18.50</code> bank service charge between Page 1 close (<code>&pound;2,840.00</code>) and Page 2 Row 1 (<code>&pound;2,766.50</code>).</td>
+            </tr>
+            <tr>
+              <td class="mono">02</td>
+              <td><a href="../sample-pdfs/02-us-chase-sapphire-dec2026-jan2027-rollover.pdf"><code>02-us-chase-sapphire-dec2026-jan2027-rollover.pdf</code></a></td>
+              <td class="mono">US &middot; USD (1p)</td>
+              <td>Jan 4, 2027 closing statement with yearless <code>12/28..01/03</code> dates (prevents +11-month <code>Dec 2027</code> tax-year corruption).</td>
+            </tr>
+            <tr>
+              <td class="mono">03</td>
+              <td><a href="../sample-pdfs/03-ca-td-ocr-balance-typo-localization.pdf"><code>03-ca-td-ocr-balance-typo-localization.pdf</code></a></td>
+              <td class="mono">CA &middot; CAD (1p)</td>
+              <td>Single-row <code>+$10.00</code> printed running-balance slip (<code>$1,760.00</code> vs <code>$1,750.00</code>) that self-heals on the next row.</td>
+            </tr>
+            <tr>
+              <td class="mono">04</td>
+              <td><a href="../sample-pdfs/04-au-commbank-overdraft-drcr-reversal.pdf"><code>04-au-commbank-overdraft-drcr-reversal.pdf</code></a></td>
+              <td class="mono">AU &middot; AUD (1p)</td>
+              <td>Australian <code>DD/MM/YYYY</code> dates (<code>01/07/2026</code>), <code>$0.00</code> opening, <code>$15.00 DR</code> overdraft, fee reversal, and <code>CR</code> close.</td>
+            </tr>
+            <tr>
+              <td class="mono">05</td>
+              <td><a href="../sample-pdfs/05-us-wellsfargo-checks-and-qbo-export.pdf"><code>05-us-wellsfargo-checks-and-qbo-export.pdf</code></a></td>
+              <td class="mono">US &middot; USD (1p)</td>
+              <td>Raw SGML-breaking ampersands (<code>AT&amp;T</code>, <code>B&amp;H PHOTO &amp; VIDEO</code>) plus cleared check numbers <code>#1084</code> &amp; <code>#1085</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono">06a</td>
+              <td><a href="../sample-pdfs/06a-uk-monzo-dec-statement.pdf"><code>06a-uk-monzo-dec-statement.pdf</code></a></td>
+              <td class="mono">UK &middot; GBP (1p)</td>
+              <td>Twin legitimate <code>&pound;2.80</code> <code>TFL TRAVEL CHG</code> Tube taps on <code>31/12/2026</code> with distinct running balances (must NOT be deduped).</td>
+            </tr>
+            <tr>
+              <td class="mono">06b</td>
+              <td><a href="../sample-pdfs/06b-uk-monzo-jan-overlap-export.pdf"><code>06b-uk-monzo-jan-overlap-export.pdf</code></a></td>
+              <td class="mono">UK &middot; GBP (1p)</td>
+              <td>Overlapping custom export starting <code>31/12/2026</code> repeating the <code>&pound;1,969.40</code> TFL row across files (must flag <code>DUPLICATE</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="toolbar" style="margin-top:1rem;margin-bottom:0;">
+        <a class="btn btn-secondary" href="../sample-pdfs/SAMPLE_PDF_ANSWER_KEY.html">View Expected Row-by-Row Answer Key &rarr;</a>
+        <a class="btn btn-secondary" href="../sample-pdfs/answer-key.json">Download JSON Benchmark Spec</a>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Do these free QuickBooks and Xero tools upload my bank files to a server?</h3>
+          <p>No. Every micro-tool in this suite runs 100% locally inside your browser tab using deterministic JavaScript ES modules. Zero bytes leave your computer, there are no analytics trackers or external CDNs, and every page continues working even if you disconnect from Wi-Fi.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When should I use these free CSV/QBO tools versus SheetLedger?</h3>
+          <p>Use these free browser-local tools whenever your bank still lets you download digital <code>.QBO</code>, <code>.OFX</code>, or <code>.CSV</code> files that fail QuickBooks or Xero validation, or when checking whether you have all 12 monthly statements. Use <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">SheetLedger</a> when you only have multi-page PDF bank statements, scanned paper statements, or supplier PDF invoices that require deterministic integer-cent running-balance extraction into Excel, Google Sheets, QuickBooks, or Xero.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which accounting import formats are supported?</h3>
+          <p>The suite outputs OFX 1.02 SGML Web Connect (<code>.QBO</code>) for QuickBooks Desktop and Online, QuickBooks Online 3-column signed CSV (<code>Date,Description,Amount</code>), QuickBooks Online 4-column split CSV (<code>Date,Description,Credit,Debit</code>), Xero official 6-column bank statement CSV (<code>*Date,*Amount,Payee,Description,Reference,Check Number</code>), and tax workpaper audit CSVs.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="SheetLedger PDF Bank Statement Converter">
+      <div class="conversion-copy">
+        <h2>Only Have PDF or Scanned Bank Statements &amp; Invoices?</h2>
+        <p>
+          When your bank cuts off historical <code>.CSV</code> / <code>.QBO</code> downloads, <strong>SheetLedger</strong> converts digital and scanned PDF statements into integer-cent balance-verified Excel <code>.xlsx</code>, QuickBooks CSV, Xero CSV, or directly inside Google Sheets&trade; &mdash; with 5 free pages and zero monthly subscriptions.
+        </p>
+      </div>
+      <div class="conversion-actions">
+        <a class="btn btn-primary" href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Try SheetLedger Web Converter (5 Free Pages)</a>
+        <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Sheets&trade; Add-on</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright &middot; Maker of <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">SheetLedger</a>. All calculations execute locally in your browser.</div>
+      <div>
+        <a href="./sitemap-tools.xml">Tools Sitemap</a> &middot;
+        <a href="../sitemap.xml">Full Sitemap</a> &middot;
+        <a href="https://tomyin1314.github.io/sheetledger-guides/">Benchmark Guides</a> &middot;
+        <a href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Workspace Marketplace</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

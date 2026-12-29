@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12-Month Bank Statement Gap &amp; Balance Checker | SheetLedger</title>
+  <meta name="description" content="Audit 12 months of bank and credit card statements locally for tax season: catch missing months, date gaps, overlaps, and penny balance handoff breaks.">
+  <link rel="canonical" href="https://tomyin1314.github.io/sheetledger-guides/tools/tax-season-bank-statement-completeness-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="12-Month Bank Statement Gap &amp; Balance Checker | SheetLedger">
+  <meta property="og:description" content="Audit 12 months of bank and credit card statements locally for tax season: catch missing months, date gaps, overlaps, and penny balance handoff breaks.">
+  <meta property="og:url" content="https://tomyin1314.github.io/sheetledger-guides/tools/tax-season-bank-statement-completeness-checker.html">
+  <link rel="stylesheet" href="./assets/css/microtools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SheetLedger Guides",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Local Accounting Tools",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "12-Month Bank Statement Gap & Balance Checker",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/tax-season-bank-statement-completeness-checker.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "12-Month Tax-Season Bank Statement Completeness & Balance Handoff Checker",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/sheetledger-guides/tools/tax-season-bank-statement-completeness-checker.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://sheetledger.tabwright.dev/"
+        },
+        "featureList": [
+          "Multi-account 12-month Jan-Dec or custom fiscal year coverage matrix",
+          "Local period and balance extraction from dropped .QBO, .OFX, and .CSV files",
+          "Detects missing months, date gaps > 1 day, overlapping exports, and exact duplicates",
+          "Verifies penny-level closing-to-opening balance handoffs across consecutive statements",
+          "1-click Client Missing-Statements Request Email and Audit CSV workpaper export"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why check opening-to-closing balance handoffs before starting tax reconciliation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Even when all 12 monthly files appear present by filename, a penny difference between August's closing balance and September's opening balance immediately exposes a missing amended page, a mid-month custom export cutoff, or an OCR digit error before you spend hours reconciling in QuickBooks or Xero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I audit UK April-to-March or Australian July-to-June fiscal years?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select April (UK corporate / Self Assessment reference) or July (Australian financial year) under Fiscal Start Month to shift the 12-month coverage matrix and missing-month detector to your exact 12-month accounting window."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my client account numbers or balances sent anywhere when generating the request email?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. File parsing, gap detection, email drafting, and Audit CSV generation run strictly in local browser memory with zero network calls."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Browser-Local Pre-Audit Workpaper &middot; 0 Bytes Uploaded</span>
+      <span>Maintained by <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Tabwright (SheetLedger)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">SL</span>
+        <span>SheetLedger Tools</span>
+        <span class="brand-sub">Offline Bookkeeping Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html">All Tools</a>
+        <a href="./qbo-ofx-error-checker-and-fixer.html">.QBO / .OFX Fixer</a>
+        <a href="./bank-csv-to-quickbooks-xero-converter.html">CSV to QBO &amp; Xero</a>
+        <a href="./tax-season-bank-statement-completeness-checker.html" aria-current="page">12-Month Gap Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/sheetledger-guides/">SheetLedger Guides</a>
+      <span>/</span>
+      <a href="./index.html">Free Local Accounting Tools</a>
+      <span>/</span>
+      <span>12-Month Completeness Checker</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Tool 03 &middot; Tax-Season Intake &amp; Workpaper Pre-Check</span>
+      <h1>12-Month Bank Statement Completeness &amp; Balance-Handoff Checker</h1>
+      <p class="hero-lead">
+        Drop multiple <code>.QBO</code>, <code>.OFX</code>, or <code>.CSV</code> files &mdash; or paste a quick spreadsheet summary table &mdash; to catch missing months, uncovered date gaps, custom-export overlaps, duplicate files, and penny-level balance breaks across every client account.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="intake-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="intake-heading">1. Drop Statement Files (.QBO / .OFX / .CSV) or Edit Summary Table</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sample" id="btn-load-sample">Load 2-Account 2026 Sample (Planted Gaps &amp; Break)</button>
+          <button type="button" class="btn btn-secondary" id="btn-clear-table">Clear Table</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="stmt-dropzone">
+        <p><strong>Drag &amp; drop multiple <code>.qbo</code>, <code>.ofx</code>, or <code>.csv</code> files here</strong> to append their dates &amp; balances automatically</p>
+        <input type="file" id="stmt-file-input" accept=".qbo,.ofx,.csv,.tsv,.txt" multiple>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="input-tax-year">Tax / Fiscal Start Year</label>
+          <input type="number" id="input-tax-year" value="2026" min="2000" max="2099">
+        </div>
+        <div class="field-group">
+          <label for="select-fiscal-month">Fiscal Year Start Month</label>
+          <select id="select-fiscal-month">
+            <option value="1">January (Calendar Year Jan&ndash;Dec)</option>
+            <option value="4">April (UK / Corporate Apr&ndash;Mar)</option>
+            <option value="7">July (Australian FY Jul&ndash;Jun)</option>
+            <option value="10">October (US Federal / Q4 Fiscal Oct&ndash;Sep)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="input-client-name">Client Name (for request email)</label>
+          <input type="text" id="input-client-name" value="Alex">
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1rem;">
+        <label for="stmt-table-input">Statement Summary Table (CSV or Excel/Sheets TSV: <code>Account, Period Start, Period End, Opening Balance, Closing Balance, Currency</code>)</label>
+        <textarea class="code-input" id="stmt-table-input" spellcheck="false" placeholder="Account,Period Start,Period End,Opening Balance,Closing Balance,Currency"></textarea>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-run-audit">Run 12-Month Completeness Audit</button>
+        <button type="button" class="btn btn-success" id="btn-copy-email" disabled>Copy Client Missing-Statements Request Email</button>
+        <button type="button" class="btn btn-secondary" id="btn-dl-audit-csv" disabled>Download Audit CSV Report</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="matrix-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="matrix-heading">2. 12-Month Account Coverage Matrix &amp; Discrepancy Log</h2>
+        <span class="badge badge-pass" id="audit-status-badge">Ready</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Accounts Audited</div>
+          <div class="stat-value" id="stat-accts">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Missing Months</div>
+          <div class="stat-value num-neg" id="stat-missing">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Date Gaps / Overlaps</div>
+          <div class="stat-value num-neg" id="stat-gaps">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Balance Handoff Breaks</div>
+          <div class="stat-value num-neg" id="stat-breaks">0</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="ledger-table" id="matrix-table">
+          <thead id="matrix-thead"></thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 0.75rem;font-size:1.05rem;">Detailed Audit Findings</h3>
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Check Type</th>
+              <th>Severity</th>
+              <th>Period / Handoff</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="field-group">
+        <label for="email-preview">Ready-to-Send Client Missing-Statements Request Email</label>
+        <textarea class="code-input" id="email-preview" readonly style="min-height:160px;background:var(--bg-subtle);"></textarea>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Tax-Season Statement Completeness FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why check opening-to-closing balance handoffs before starting tax reconciliation?</h3>
+          <p>Even when all 12 monthly files appear present by filename, a penny difference between August's closing balance and September's opening balance immediately exposes a missing amended page, a mid-month custom export cutoff, or an OCR digit error before you spend hours reconciling in QuickBooks or Xero.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I audit UK April-to-March or Australian July-to-June fiscal years?</h3>
+          <p>Yes. Select April (UK corporate / Self Assessment reference) or July (Australian financial year) under Fiscal Start Month to shift the 12-month coverage matrix and missing-month detector to your exact 12-month accounting window.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are my client account numbers or balances sent anywhere when generating the request email?</h3>
+          <p>Never. File parsing, gap detection, email drafting, and Audit CSV generation run strictly in local browser memory with zero network calls.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="SheetLedger PDF Bank Statement Converter">
+      <div class="conversion-copy">
+        <h2>Once Your Client Sends Those Missing PDF Statements...</h2>
+        <p>
+          Drop all 12 monthly PDF bank or credit card statements into <strong>SheetLedger</strong> to extract every transaction with integer-cent running-balance verification, cross-file duplicate detection, and instant export to Excel <code>.xlsx</code>, Google Sheets&trade;, QuickBooks, or Xero.
+        </p>
+      </div>
+      <div class="conversion-actions">
+        <a class="btn btn-primary" href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Convert 12 Months of PDFs (5 Free Pages)</a>
+        <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Sheets&trade; Add-on</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright &middot; Maker of <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">SheetLedger</a>. 100% browser-local execution.</div>
+      <div>
+        <a href="./index.html">All Tools</a> &middot;
+        <a href="./sitemap-tools.xml">Tools Sitemap</a> &middot;
+        <a href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Workspace Marketplace</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      extractStatementSummaryFromFile,
+      parseStatementTableText,
+      auditStatementCompleteness,
+      COMPLETENESS_SAMPLE_FIXTURE,
+    } from './assets/js/completeness-engine.mjs';
+
+    const tableInput = document.getElementById('stmt-table-input');
+    const yearInput = document.getElementById('input-tax-year');
+    const fiscalSelect = document.getElementById('select-fiscal-month');
+    const clientInput = document.getElementById('input-client-name');
+    const btnRun = document.getElementById('btn-run-audit');
+    const btnCopyEmail = document.getElementById('btn-copy-email');
+    const btnDlCsv = document.getElementById('btn-dl-audit-csv');
+    const emailPreview = document.getElementById('email-preview');
+    const fileInput = document.getElementById('stmt-file-input');
+    const dropzone = document.getElementById('stmt-dropzone');
+
+    let latestAudit = null;
+
+    function makeEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function runAudit() {
+      const taxYear = Number(yearInput.value) || 2026;
+      const fiscalStartMonth = Number(fiscalSelect.value) || 1;
+      const entries = parseStatementTableText(tableInput.value, { taxYear });
+
+      latestAudit = auditStatementCompleteness(entries, {
+        taxYear,
+        fiscalStartMonth,
+        clientName: clientInput.value.trim() || 'there',
+      });
+
+      document.getElementById('stat-accts').textContent = String(latestAudit.accountCount);
+      document.getElementById('stat-missing').textContent = String(latestAudit.counts.MISSING);
+      document.getElementById('stat-gaps').textContent = String(
+        latestAudit.counts.DATE_GAP + latestAudit.counts.OVERLAP + latestAudit.counts.DUPLICATE
+      );
+      document.getElementById('stat-breaks').textContent = String(latestAudit.counts.BALANCE_MISMATCH);
+
+      const statusBadge = document.getElementById('audit-status-badge');
+      if (latestAudit.accountCount === 0) {
+        statusBadge.className = 'badge badge-warn';
+        statusBadge.textContent = 'No Statements';
+      } else if (latestAudit.isAllClean) {
+        statusBadge.className = 'badge badge-pass';
+        statusBadge.textContent = '100% Complete & Reconciled';
+      } else {
+        statusBadge.className = 'badge badge-error';
+        statusBadge.textContent = `${latestAudit.totalFindings} Action Item(s)`;
+      }
+
+      // Render 12-month matrix header
+      const thead = document.getElementById('matrix-thead');
+      thead.replaceChildren();
+      const headTr = makeEl('tr');
+      headTr.appendChild(makeEl('th', '', 'Account'));
+      for (const mh of latestAudit.monthHeaders) {
+        headTr.appendChild(makeEl('th', 'matrix-cell', mh.label));
+      }
+      headTr.appendChild(makeEl('th', 'num', 'Coverage'));
+      thead.appendChild(headTr);
+
+      const matrixTbody = document.getElementById('matrix-tbody');
+      matrixTbody.replaceChildren();
+      for (const acct of latestAudit.accounts) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', '', `${acct.account} (${acct.currency})`));
+        for (const cell of acct.monthsMatrix) {
+          let cls = 'matrix-cell matrix-complete';
+          let txt = 'OK';
+          if (cell.status === 'MISSING') {
+            cls = 'matrix-cell matrix-missing';
+            txt = 'MISS';
+          } else if (cell.status === 'PARTIAL') {
+            cls = 'matrix-cell matrix-partial';
+            txt = `${cell.coveredDays}/${cell.totalDays}d`;
+          } else if (cell.status === 'ISSUE') {
+            cls = 'matrix-cell matrix-issue';
+            txt = 'CHK';
+          }
+          const td = makeEl('td', cls, txt);
+          td.title = `${cell.fullLabel}: ${cell.coveredDays}/${cell.totalDays} days (${cell.status})`;
+          tr.appendChild(td);
+        }
+        tr.appendChild(makeEl('td', 'num', `${acct.coveredMonthsCount}/12`));
+        matrixTbody.appendChild(tr);
+      }
+
+      const findingsTbody = document.getElementById('findings-tbody');
+      findingsTbody.replaceChildren();
+      if (latestAudit.findings.length === 0) {
+        const tr = makeEl('tr');
+        const td = makeEl('td', '', 'Zero missing months, zero date gaps, and zero balance handoff breaks.');
+        td.colSpan = 5;
+        tr.appendChild(td);
+        findingsTbody.appendChild(tr);
+      } else {
+        for (const f of latestAudit.findings) {
+          const tr = makeEl('tr');
+          tr.appendChild(makeEl('td', '', f.account));
+          tr.appendChild(makeEl('td', 'mono', f.type));
+          const tdSev = makeEl('td');
+          tdSev.appendChild(
+            makeEl('span', f.severity === 'ERROR' ? 'badge badge-error' : 'badge badge-warn', f.severity)
+          );
+          tr.appendChild(tdSev);
+          tr.appendChild(makeEl('td', 'mono', f.period));
+          tr.appendChild(makeEl('td', '', f.message));
+          findingsTbody.appendChild(tr);
+        }
+      }
+
+      emailPreview.value = latestAudit.clientRequestEmail;
+      btnCopyEmail.disabled = latestAudit.accountCount === 0;
+      btnDlCsv.disabled = latestAudit.accountCount === 0;
+    }
+
+    async function appendDroppedFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const lines = [];
+      if (!tableInput.value.trim()) {
+        lines.push('Account,Period Start,Period End,Opening Balance,Closing Balance,Currency');
+      }
+      for (const file of Array.from(fileList)) {
+        const content = await file.text();
+        const summary = extractStatementSummaryFromFile({ fileName: file.name, content });
+        const openStr = summary.openingBalanceCents !== null ? (summary.openingBalanceCents / 100).toFixed(2) : '';
+        const closeStr = summary.closingBalanceCents !== null ? (summary.closingBalanceCents / 100).toFixed(2) : '';
+        const safeAcct = summary.account.includes(',') ? `"${summary.account}"` : summary.account;
+        lines.push(`${safeAcct},${summary.periodStart},${summary.periodEnd},${openStr},${closeStr},${summary.currency}`);
+      }
+      tableInput.value = [tableInput.value.trim(), ...lines].filter(Boolean).join('\n');
+      runAudit();
+    }
+
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      yearInput.value = String(COMPLETENESS_SAMPLE_FIXTURE.taxYear);
+      fiscalSelect.value = String(COMPLETENESS_SAMPLE_FIXTURE.fiscalStartMonth);
+      tableInput.value = COMPLETENESS_SAMPLE_FIXTURE.tableText;
+      runAudit();
+    });
+
+    document.getElementById('btn-clear-table').addEventListener('click', () => {
+      tableInput.value = 'Account,Period Start,Period End,Opening Balance,Closing Balance,Currency\n';
+      runAudit();
+    });
+
+    btnRun.addEventListener('click', runAudit);
+    yearInput.addEventListener('change', runAudit);
+    fiscalSelect.addEventListener('change', runAudit);
+    clientInput.addEventListener('input', runAudit);
+
+    fileInput.addEventListener('change', (e) => appendDroppedFiles(e.target.files));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      appendDroppedFiles(e.dataTransfer?.files);
+    });
+
+    btnCopyEmail.addEventListener('click', async () => {
+      if (!latestAudit) return;
+      await navigator.clipboard.writeText(latestAudit.clientRequestEmail);
+      const prev = btnCopyEmail.textContent;
+      btnCopyEmail.textContent = 'Copied Client Email!';
+      setTimeout(() => { btnCopyEmail.textContent = prev; }, 1600);
+    });
+
+    btnDlCsv.addEventListener('click', () => {
+      if (!latestAudit) return;
+      const blob = new Blob([latestAudit.auditCsv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `statement-completeness-audit-${latestAudit.taxYear}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initialize with the realistic 12-month sample on first load
+    tableInput.value = COMPLETENESS_SAMPLE_FIXTURE.tableText;
+    runAudit();
+  </script>
+</body>
+</html>

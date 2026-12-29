@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBooks .QBO &amp; .OFX Error Checker &amp; Fixer | SheetLedger</title>
+  <meta name="description" content="Inspect and fix QuickBooks .QBO and .OFX Web Connect errors locally: patch INTU.BID, escape OL-222 ampersands, fix duplicate FITIDs, and check signs.">
+  <link rel="canonical" href="https://tomyin1314.github.io/sheetledger-guides/tools/qbo-ofx-error-checker-and-fixer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuickBooks .QBO &amp; .OFX Error Checker &amp; Fixer | SheetLedger">
+  <meta property="og:description" content="Inspect and fix QuickBooks .QBO and .OFX Web Connect errors locally: patch INTU.BID, escape OL-222 ampersands, fix duplicate FITIDs, and check signs.">
+  <meta property="og:url" content="https://tomyin1314.github.io/sheetledger-guides/tools/qbo-ofx-error-checker-and-fixer.html">
+  <link rel="stylesheet" href="./assets/css/microtools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SheetLedger Guides",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Local Accounting Tools",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "QuickBooks .QBO & .OFX Error Checker & Fixer",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/qbo-ofx-error-checker-and-fixer.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuickBooks .QBO & .OFX Error Inspector & 1-Click Local Fixer",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/sheetledger-guides/tools/qbo-ofx-error-checker-and-fixer.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://sheetledger.tabwright.dev/"
+        },
+        "featureList": [
+          "100% browser-local OFX 1.02 SGML and OFX 2.x XML parsing (0 bytes uploaded)",
+          "1-click INTU.BID financial institution patch (default 3000 or custom 4-5 digit BID)",
+          "OL-222 raw ampersand escaping and 32-character pre-escape NAME truncation",
+          "Duplicate FITID disambiguation preventing silent QuickBooks transaction drops",
+          "STMTRS checking vs CCSTMTRS credit card account container switch"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does QuickBooks say 'QuickBooks is unable to verify the financial institution information for this download'?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuickBooks Web Connect requires an active 4-to-5-digit numeric <INTU.BID> tag inside <SIGNONMSGSRSV1><SONRS>. Pure .OFX files renamed to .QBO omit <INTU.BID>, and older bank exports sometimes contain a retired BID. Setting <INTU.BID>3000</INTU.BID> authorizes QuickBooks to parse the container while letting you link transactions to any register."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What causes QuickBooks error OL-222 or OL-202 when importing a .QBO file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OL-222 is almost always triggered by an unescaped ampersand (&) or angle bracket (<) inside <NAME> or <MEMO> (such as AT&T or B&H Photo), a torn entity sliced mid-token at character 32 (like &am), or non-digit hyphens/slashes inside <DTASOF> and <DTPOSTED>."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did QuickBooks import my .QBO file without errors yet skip same-day transactions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuickBooks uses <FITID> as a permanent idempotency key per register. When two legitimate same-day purchases (such as two $2.80 transit taps) share the same <FITID>, QuickBooks imports the first and silently discards the second. This fixer disambiguates colliding FITIDs while leaving non-colliding FITIDs untouched."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Browser-Local .QBO / .OFX Parser &middot; 0 Bytes Uploaded</span>
+      <span>Maintained by <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Tabwright (SheetLedger)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">SL</span>
+        <span>SheetLedger Tools</span>
+        <span class="brand-sub">Offline Bookkeeping Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html">All Tools</a>
+        <a href="./qbo-ofx-error-checker-and-fixer.html" aria-current="page">.QBO / .OFX Fixer</a>
+        <a href="./bank-csv-to-quickbooks-xero-converter.html">CSV to QBO &amp; Xero</a>
+        <a href="./tax-season-bank-statement-completeness-checker.html">12-Month Gap Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/sheetledger-guides/">SheetLedger Guides</a>
+      <span>/</span>
+      <a href="./index.html">Free Local Accounting Tools</a>
+      <span>/</span>
+      <span>QuickBooks .QBO &amp; .OFX Fixer</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Tool 01 &middot; QuickBooks Desktop &amp; Online Web Connect</span>
+      <h1>QuickBooks .QBO / .OFX Error Inspector &amp; 1-Click Local Fixer</h1>
+      <p class="hero-lead">
+        Drop any rejected <code>.QBO</code> or <code>.OFX</code> file (OFX 1.02 SGML or OFX 2.x XML) to inspect all 8 Web Connect failure modes locally in browser memory &mdash; then download a repaired <code>.QBO</code> file in one click.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="workspace-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="workspace-heading">1. Load .QBO / .OFX File or Test Broken Sample</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sample" id="btn-sample-ol222">Load Broken OL-222 Sample</button>
+          <button type="button" class="btn btn-sample" id="btn-sample-bid">Load Missing INTU.BID &amp; Twin FITID Sample</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="qbo-dropzone">
+        <p><strong>Drag &amp; drop a <code>.qbo</code> or <code>.ofx</code> file here</strong>, or select from your computer (processed 100% in browser RAM)</p>
+        <input type="file" id="qbo-file-input" accept=".qbo,.ofx,.xml,.txt">
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="input-intu-bid">Target <code>&lt;INTU.BID&gt;</code> (4&ndash;5 digits)</label>
+          <input type="text" id="input-intu-bid" value="3000" maxlength="5" pattern="[0-9]{4,5}">
+        </div>
+        <div class="field-group">
+          <label for="select-wrapper">Account Register Wrapper</label>
+          <select id="select-wrapper">
+            <option value="KEEP">Auto / Keep Valid Wrapper</option>
+            <option value="CHECKING">Force Bank Checking (&lt;STMTRS&gt;)</option>
+            <option value="SAVINGS">Force Bank Savings (&lt;STMTRS&gt;)</option>
+            <option value="CREDITCARD">Force Credit Card (&lt;CCSTMTRS&gt;)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="input-currency">Fallback ISO Currency (<code>&lt;CURDEF&gt;</code>)</label>
+          <input type="text" id="input-currency" value="USD" maxlength="3">
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1rem;">
+        <label for="qbo-raw-input">Raw <code>.QBO</code> / <code>.OFX</code> Source (editable locally)</label>
+        <textarea class="code-input" id="qbo-raw-input" spellcheck="false" placeholder="Paste OFX 1.02 SGML or OFX 2.x XML content here, or click a sample button above..."></textarea>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-inspect">Inspect &amp; Repair Locally</button>
+        <button type="button" class="btn btn-success" id="btn-download-qbo" disabled>Download Repaired .QBO File</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-qbo" disabled>Copy Repaired .QBO</button>
+      </div>
+    </section>
+
+    <section class="card" id="results-section" aria-labelledby="diagnostics-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="diagnostics-heading">2. 8-Point QuickBooks Web Connect Diagnostic Report</h2>
+        <span class="badge badge-pass" id="overall-status-badge">Ready</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Transactions Parsed</div>
+          <div class="stat-value" id="stat-tx-count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Errors Fixed</div>
+          <div class="stat-value num-neg" id="stat-err-count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Warnings Fixed</div>
+          <div class="stat-value" id="stat-warn-count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Output Container</div>
+          <div class="stat-value" id="stat-wrapper">&mdash;</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Severity</th>
+              <th>Check</th>
+              <th>Line(s)</th>
+              <th>Diagnosis &amp; Local Fix Applied</th>
+            </tr>
+          </thead>
+          <tbody id="diagnostics-tbody">
+            <tr>
+              <td colspan="5" style="color:var(--ink-muted);">Load a sample or drop a <code>.QBO</code> / <code>.OFX</code> file above to inspect all 8 checks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 0.75rem;font-size:1.05rem;">Side-by-Side Repair Diff Summary</h3>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th>Line</th>
+              <th>Original (Broken)</th>
+              <th>Repaired (.QBO Output)</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="diff-tbody">
+            <tr>
+              <td colspan="5" style="color:var(--ink-muted);">No repairs needed yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">QuickBooks .QBO Troubleshooting FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why does QuickBooks say "QuickBooks is unable to verify the financial institution information for this download"?</h3>
+          <p>QuickBooks Web Connect requires an active 4-to-5-digit numeric <code>&lt;INTU.BID&gt;</code> tag inside <code>&lt;SIGNONMSGSRSV1&gt;&lt;SONRS&gt;</code>. Pure <code>.OFX</code> files renamed to <code>.QBO</code> omit <code>&lt;INTU.BID&gt;</code>, and older bank exports sometimes contain a retired BID. Setting <code>&lt;INTU.BID&gt;3000&lt;/INTU.BID&gt;</code> authorizes QuickBooks to parse the container while letting you link transactions to any register.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What causes QuickBooks error OL-222 or OL-202 when importing a .QBO file?</h3>
+          <p><code>OL-222</code> is almost always triggered by an unescaped ampersand (<code>&amp;</code>) or angle bracket (<code>&lt;</code>) inside <code>&lt;NAME&gt;</code> or <code>&lt;MEMO&gt;</code> (such as <code>AT&amp;T</code> or <code>B&amp;H Photo</code>), a torn entity sliced mid-token at character 32 (like <code>&amp;am</code>), or non-digit hyphens/slashes inside <code>&lt;DTASOF&gt;</code> and <code>&lt;DTPOSTED&gt;</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why did QuickBooks import my .QBO file without errors yet skip same-day transactions?</h3>
+          <p>QuickBooks uses <code>&lt;FITID&gt;</code> as a permanent idempotency key per register. When two legitimate same-day purchases (such as two <code>$2.80</code> transit taps) share the same <code>&lt;FITID&gt;</code>, QuickBooks imports the first and silently discards the second. This fixer disambiguates colliding FITIDs while leaving non-colliding FITIDs untouched.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="SheetLedger PDF Bank Statement Converter">
+      <div class="conversion-copy">
+        <h2>Bank Stopped Offering .QBO Downloads for Older Months?</h2>
+        <p>
+          Convert historical digital or scanned PDF bank statements directly into reconciled Excel <code>.xlsx</code>, QuickBooks Online CSV, Xero CSV, or Google Sheets&trade; with <strong>SheetLedger</strong> &mdash; featuring deterministic integer-cent running-balance verification and 5 free pages.
+        </p>
+      </div>
+      <div class="conversion-actions">
+        <a class="btn btn-primary" href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Convert PDF Statements (5 Free Pages)</a>
+        <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Sheets&trade; Add-on</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright &middot; Maker of <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">SheetLedger</a>. 100% browser-local execution.</div>
+      <div>
+        <a href="./index.html">All Tools</a> &middot;
+        <a href="./sitemap-tools.xml">Tools Sitemap</a> &middot;
+        <a href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Workspace Marketplace</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { inspectAndFixQbo, QBO_SAMPLE_FIXTURES } from './assets/js/qbo-fixer-engine.mjs';
+
+    const rawInput = document.getElementById('qbo-raw-input');
+    const bidInput = document.getElementById('input-intu-bid');
+    const wrapperSelect = document.getElementById('select-wrapper');
+    const currencyInput = document.getElementById('input-currency');
+    const btnInspect = document.getElementById('btn-inspect');
+    const btnDownload = document.getElementById('btn-download-qbo');
+    const btnCopy = document.getElementById('btn-copy-qbo');
+    const fileInput = document.getElementById('qbo-file-input');
+    const dropzone = document.getElementById('qbo-dropzone');
+
+    let latestResult = null;
+    let currentFileName = 'repaired-statement.qbo';
+
+    function makeEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function runInspection() {
+      const content = rawInput.value;
+      if (!content.trim()) return;
+
+      latestResult = inspectAndFixQbo(content, {
+        intuBid: bidInput.value.trim() || '3000',
+        targetWrapper: wrapperSelect.value,
+        defaultCurrency: currencyInput.value.trim() || 'USD',
+      });
+
+      document.getElementById('stat-tx-count').textContent = String(latestResult.summary.transactionCount);
+      document.getElementById('stat-err-count').textContent = String(latestResult.summary.errorCount);
+      document.getElementById('stat-warn-count').textContent = String(latestResult.summary.warnCount);
+      document.getElementById('stat-wrapper').textContent = latestResult.summary.outputWrapper;
+
+      const statusBadge = document.getElementById('overall-status-badge');
+      if (latestResult.summary.errorCount > 0) {
+        statusBadge.className = 'badge badge-error';
+        statusBadge.textContent = `${latestResult.summary.errorCount} Error(s) Repaired`;
+      } else if (latestResult.summary.warnCount > 0) {
+        statusBadge.className = 'badge badge-warn';
+        statusBadge.textContent = `${latestResult.summary.warnCount} Warning(s) Normalized`;
+      } else {
+        statusBadge.className = 'badge badge-pass';
+        statusBadge.textContent = '8/8 Checks Passed';
+      }
+
+      const diagTbody = document.getElementById('diagnostics-tbody');
+      diagTbody.replaceChildren();
+      for (const d of latestResult.diagnostics) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', 'mono', String(d.checkNumber)));
+        const tdSev = makeEl('td');
+        const sevClass = d.severity === 'ERROR' ? 'badge badge-error' : d.severity === 'WARN' ? 'badge badge-warn' : 'badge badge-pass';
+        tdSev.appendChild(makeEl('span', sevClass, d.severity));
+        tr.appendChild(tdSev);
+        tr.appendChild(makeEl('td', '', d.title));
+        tr.appendChild(makeEl('td', 'mono', d.lines.length ? d.lines.slice(0, 6).join(', ') : '—'));
+        const tdMsg = makeEl('td');
+        tdMsg.appendChild(makeEl('div', '', d.message));
+        if (d.severity !== 'PASS') {
+          const fixLine = makeEl('div', '', `Fix: ${d.fixAction}`);
+          fixLine.style.color = 'var(--pass-ink)';
+          fixLine.style.fontWeight = '600';
+          fixLine.style.marginTop = '0.2rem';
+          tdMsg.appendChild(fixLine);
+        }
+        tr.appendChild(tdMsg);
+        diagTbody.appendChild(tr);
+      }
+
+      const diffTbody = document.getElementById('diff-tbody');
+      diffTbody.replaceChildren();
+      if (latestResult.diffSummary.length === 0) {
+        const tr = makeEl('tr');
+        const td = makeEl('td', '', 'Original file is already compliant with QuickBooks OFX 1.02 Web Connect.');
+        td.colSpan = 5;
+        tr.appendChild(td);
+        diffTbody.appendChild(tr);
+      } else {
+        for (const df of latestResult.diffSummary) {
+          const tr = makeEl('tr');
+          tr.appendChild(makeEl('td', 'mono', df.scope));
+          tr.appendChild(makeEl('td', 'mono', String(df.line)));
+          tr.appendChild(makeEl('td', 'mono num-neg', df.before));
+          tr.appendChild(makeEl('td', 'mono num-pos', df.after));
+          tr.appendChild(makeEl('td', '', df.reason));
+          diffTbody.appendChild(tr);
+        }
+      }
+
+      btnDownload.disabled = false;
+      btnCopy.disabled = false;
+    }
+
+    document.getElementById('btn-sample-ol222').addEventListener('click', () => {
+      const fx = QBO_SAMPLE_FIXTURES.OL222_BROKEN;
+      currentFileName = fx.fileName.replace(/\.[^.]+$/, '') + '-repaired.qbo';
+      wrapperSelect.value = 'KEEP';
+      rawInput.value = fx.content;
+      runInspection();
+    });
+
+    document.getElementById('btn-sample-bid').addEventListener('click', () => {
+      const fx = QBO_SAMPLE_FIXTURES.MISSING_BID_AND_TWIN_FITID;
+      currentFileName = fx.fileName.replace(/\.[^.]+$/, '') + '-repaired.qbo';
+      wrapperSelect.value = 'KEEP';
+      rawInput.value = fx.content;
+      runInspection();
+    });
+
+    btnInspect.addEventListener('click', runInspection);
+    bidInput.addEventListener('change', runInspection);
+    wrapperSelect.addEventListener('change', runInspection);
+    currencyInput.addEventListener('change', runInspection);
+
+    function handleFile(file) {
+      if (!file) return;
+      currentFileName = file.name.replace(/\.[^.]+$/, '') + '-repaired.qbo';
+      const reader = new FileReader();
+      reader.onload = () => {
+        rawInput.value = String(reader.result || '');
+        runInspection();
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFile(e.dataTransfer?.files?.[0]);
+    });
+
+    btnDownload.addEventListener('click', () => {
+      if (!latestResult) return;
+      const blob = new Blob([latestResult.repairedQbo], { type: 'application/vnd.intu.qbo;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    btnCopy.addEventListener('click', async () => {
+      if (!latestResult) return;
+      await navigator.clipboard.writeText(latestResult.repairedQbo);
+      const prev = btnCopy.textContent;
+      btnCopy.textContent = 'Copied Repaired .QBO!';
+      setTimeout(() => { btnCopy.textContent = prev; }, 1600);
+    });
+
+    // Load OL-222 sample on first open so users see live diagnostics immediately
+    rawInput.value = QBO_SAMPLE_FIXTURES.OL222_BROKEN.content;
+    currentFileName = 'amex-platinum-broken-ol222-repaired.qbo';
+    runInspection();
+  </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank CSV to QuickBooks Online &amp; Xero Converter | SheetLedger</title>
+  <meta name="description" content="Convert messy bank and credit card CSV files to QuickBooks Online 3/4-column and Xero 6-column formats locally with ISO dates and sign normalization.">
+  <link rel="canonical" href="https://tomyin1314.github.io/sheetledger-guides/tools/bank-csv-to-quickbooks-xero-converter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bank CSV to QuickBooks Online &amp; Xero Converter | SheetLedger">
+  <meta property="og:description" content="Convert messy bank and credit card CSV files to QuickBooks Online 3/4-column and Xero 6-column formats locally with ISO dates and sign normalization.">
+  <meta property="og:url" content="https://tomyin1314.github.io/sheetledger-guides/tools/bank-csv-to-quickbooks-xero-converter.html">
+  <link rel="stylesheet" href="./assets/css/microtools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SheetLedger Guides",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Local Accounting Tools",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Bank CSV to QuickBooks Online & Xero Converter",
+            "item": "https://tomyin1314.github.io/sheetledger-guides/tools/bank-csv-to-quickbooks-xero-converter.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Raw Bank CSV to QuickBooks Online & Xero Normalizer / Preflight Checker",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/sheetledger-guides/tools/bank-csv-to-quickbooks-xero-converter.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright",
+          "url": "https://sheetledger.tabwright.dev/"
+        },
+        "featureList": [
+          "Auto-detects comma, semicolon, and tab delimiters plus skips bank metadata headers",
+          "Normalizes US MM/DD/YYYY, UK/EU DD/MM/YYYY, DD.MM.YYYY, ordinal dates, and yearless Dec-Jan rollovers to YYYY-MM-DD",
+          "Parses split Debit/Credit, accounting parentheses, DR/CR markers, trailing minuses, and EU comma decimals",
+          "1-click Invert Credit-Card Signs toggle, check number extraction, formula-injection escaping, and running-balance checksum",
+          "Exports QuickBooks Online 3-column CSV, QuickBooks Online 4-column CSV, and Xero official 6-column CSV"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I upload a 3-column or 4-column CSV into QuickBooks Online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuickBooks Online supports both Date,Description,Amount (3-column signed) and Date,Description,Credit,Debit (4-column unsigned). The 3-column signed layout eliminates Debit/Credit column-mapping swaps, while the 4-column layout is useful if your firm's review SOP separates inflows and outflows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do credit card purchases import backwards as income in Xero and QuickBooks Online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Issuers like Amex, Chase, Citibank, and Capital One often export credit card charges as positive numbers (+45.00) because they increase your balance owed, while QuickBooks Online and Xero require purchases (Money Spent) to be negative (-45.00) and card payments to be positive. Toggle 'Invert Credit-Card Signs' to flip every row deterministically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I prevent DD/MM/YYYY vs MM/DD/YYYY date swaps in Xero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ambiguous dates like 04/05/2026 silently swap between 4 May and May 4 across UK, AU, and US org locales. Formatting every *Date cell as strict ISO YYYY-MM-DD (2026-05-04) eliminates locale ambiguity in both Xero and QuickBooks Online."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Browser-Local CSV Normalizer &middot; 0 Bytes Uploaded</span>
+      <span>Maintained by <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Tabwright (SheetLedger)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">SL</span>
+        <span>SheetLedger Tools</span>
+        <span class="brand-sub">Offline Bookkeeping Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html">All Tools</a>
+        <a href="./qbo-ofx-error-checker-and-fixer.html">.QBO / .OFX Fixer</a>
+        <a href="./bank-csv-to-quickbooks-xero-converter.html" aria-current="page">CSV to QBO &amp; Xero</a>
+        <a href="./tax-season-bank-statement-completeness-checker.html">12-Month Gap Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/sheetledger-guides/">SheetLedger Guides</a>
+      <span>/</span>
+      <a href="./index.html">Free Local Accounting Tools</a>
+      <span>/</span>
+      <span>Bank CSV to QuickBooks &amp; Xero</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Tool 02 &middot; QuickBooks Online &amp; Xero CSV Preflight</span>
+      <h1>Raw Bank CSV to QuickBooks Online &amp; Xero Normalizer</h1>
+      <p class="hero-lead">
+        Clean messy raw bank and credit-card CSV exports locally in your browser: strip top bank metadata rows, normalize dates to strict <code>YYYY-MM-DD</code>, unify <code>Debit</code>/<code>Credit</code> or EU <code>1.234,56</code> decimals, escape formula injection, and export to QuickBooks Online (3-col or 4-col) and Xero (6-col).
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="csv-input-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="csv-input-heading">1. Load Raw Bank / Card CSV or Test Messy Sample</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sample" id="btn-sample-us-cc">Load Messy US Credit Card Sample</button>
+          <button type="button" class="btn btn-sample" id="btn-sample-eu-bank">Load UK/EU Semicolon Split Sample</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="csv-dropzone">
+        <p><strong>Drag &amp; drop a raw <code>.csv</code> or <code>.tsv</code> bank export here</strong>, or browse locally (<code>0</code> bytes uploaded)</p>
+        <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt">
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="select-date-order">Slash / Dot Date Order</label>
+          <select id="select-date-order">
+            <option value="AUTO">Auto-Detect (Whole-File Scan)</option>
+            <option value="MDY">US Month/Day (MM/DD/YYYY)</option>
+            <option value="DMY">UK/EU/AU Day/Month (DD/MM/YYYY)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="input-stmt-year">Statement Year (for yearless <code>12/29</code>)</label>
+          <input type="number" id="input-stmt-year" value="2027" min="1990" max="2099">
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="chk-invert-signs">
+          <label for="chk-invert-signs">Invert Credit-Card Signs (<code>+45</code> &rarr; <code>-45</code>)</label>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:1rem;">
+        <label for="csv-raw-input">Raw Bank CSV Content (comma, semicolon, or tab-delimited)</label>
+        <textarea class="code-input" id="csv-raw-input" spellcheck="false" placeholder="Paste raw bank CSV here..."></textarea>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-normalize">Normalize &amp; Preflight Check</button>
+        <button type="button" class="btn btn-success" id="btn-dl-qbo3" disabled>Download QBO 3-Col CSV</button>
+        <button type="button" class="btn btn-success" id="btn-dl-qbo4" disabled>Download QBO 4-Col CSV</button>
+        <button type="button" class="btn btn-success" id="btn-dl-xero" disabled>Download Xero 6-Col CSV</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="csv-preview-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="csv-preview-heading">2. Preflight Diagnostics &amp; Normalized Ledger Preview</h2>
+        <span class="badge badge-pass" id="csv-status-badge">Ready</span>
+      </div>
+
+      <div id="warnings-container"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Valid Transactions</div>
+          <div class="stat-value" id="stat-rows">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Delimiter &amp; Date Rule</div>
+          <div class="stat-value" id="stat-format">&mdash;</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Running Balance Check</div>
+          <div class="stat-value" id="stat-balance">N/A</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Net Signed Total</div>
+          <div class="stat-value" id="stat-net">0.00</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Line</th>
+              <th>ISO Date</th>
+              <th>Description (Single-Line &amp; Formula-Safe)</th>
+              <th class="num">QBO 3-Col / Xero *Amount</th>
+              <th class="num">QBO Credit</th>
+              <th class="num">QBO Debit</th>
+              <th>Check #</th>
+            </tr>
+          </thead>
+          <tbody id="csv-preview-tbody">
+            <tr>
+              <td colspan="7" style="color:var(--ink-muted);">Load a sample or drop a CSV file above to preview normalized output.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">QuickBooks Online &amp; Xero CSV Import FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Should I upload a 3-column or 4-column CSV into QuickBooks Online?</h3>
+          <p>QuickBooks Online supports both <code>Date,Description,Amount</code> (3-column signed) and <code>Date,Description,Credit,Debit</code> (4-column unsigned). The 3-column signed layout eliminates Debit/Credit column-mapping swaps, while the 4-column layout is useful if your firm's review SOP separates inflows and outflows.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why do credit card purchases import backwards as income in Xero and QuickBooks Online?</h3>
+          <p>Issuers like Amex, Chase, Citibank, and Capital One often export credit card charges as positive numbers (<code>+45.00</code>) because they increase your balance owed, while QuickBooks Online and Xero require purchases (Money Spent) to be negative (<code>-45.00</code>) and card payments to be positive. Toggle <strong>Invert Credit-Card Signs</strong> to flip every row deterministically.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I prevent DD/MM/YYYY vs MM/DD/YYYY date swaps in Xero?</h3>
+          <p>Ambiguous dates like <code>04/05/2026</code> silently swap between 4 May and May 4 across UK, AU, and US org locales. Formatting every <code>*Date</code> cell as strict ISO <code>YYYY-MM-DD</code> (<code>2026-05-04</code>) eliminates locale ambiguity in both Xero and QuickBooks Online.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="SheetLedger PDF Bank Statement Converter">
+      <div class="conversion-copy">
+        <h2>Client Sent Multi-Page PDF Statements Instead of a CSV?</h2>
+        <p>
+          <strong>SheetLedger</strong> extracts digital and scanned PDF bank statements &amp; supplier invoices into balance-checked QuickBooks Online CSVs, Xero CSVs, styled Excel <code>.xlsx</code> workbooks, or directly into Google Sheets&trade; &mdash; starting with 5 free pages.
+        </p>
+      </div>
+      <div class="conversion-actions">
+        <a class="btn btn-primary" href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">Convert PDF to QBO / Xero CSV</a>
+        <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Sheets&trade; Add-on</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright &middot; Maker of <a href="https://sheetledger.tabwright.dev/?utm_source=guides_tool&amp;utm_medium=free_microtool&amp;utm_campaign=q1_tax_2027">SheetLedger</a>. 100% browser-local execution.</div>
+      <div>
+        <a href="./index.html">All Tools</a> &middot;
+        <a href="./sitemap-tools.xml">Tools Sitemap</a> &middot;
+        <a href="https://workspace.google.com/marketplace/app/sheetledger/172814965695">Google Workspace Marketplace</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { normalizeBankCsv, CSV_SAMPLE_FIXTURES } from './assets/js/csv-normalizer-engine.mjs';
+
+    const rawInput = document.getElementById('csv-raw-input');
+    const dateOrderSelect = document.getElementById('select-date-order');
+    const yearInput = document.getElementById('input-stmt-year');
+    const invertChk = document.getElementById('chk-invert-signs');
+    const btnNormalize = document.getElementById('btn-normalize');
+    const btnQbo3 = document.getElementById('btn-dl-qbo3');
+    const btnQbo4 = document.getElementById('btn-dl-qbo4');
+    const btnXero = document.getElementById('btn-dl-xero');
+    const fileInput = document.getElementById('csv-file-input');
+    const dropzone = document.getElementById('csv-dropzone');
+
+    let latest = null;
+    let baseName = 'bank-statement';
+
+    function makeEl(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function runNormalizer() {
+      const text = rawInput.value;
+      if (!text.trim()) return;
+
+      latest = normalizeBankCsv(text, {
+        dateOrder: dateOrderSelect.value,
+        statementYear: Number(yearInput.value) || 2026,
+        invertSigns: invertChk.checked,
+      });
+
+      const delimLabel = latest.meta.delimiter === ';' ? 'Semicolon (;)' : latest.meta.delimiter === '\t' ? 'Tab' : 'Comma (,)';
+      document.getElementById('stat-rows').textContent = String(latest.meta.exportedRowCount);
+      document.getElementById('stat-format').textContent = `${delimLabel} · ${latest.meta.resolvedDateOrder}`;
+
+      if (!latest.balanceCheck.available) {
+        document.getElementById('stat-balance').textContent = 'No Bal Col';
+      } else if (latest.balanceCheck.mismatchCount === 0) {
+        document.getElementById('stat-balance').textContent = `${latest.balanceCheck.verifiedSteps}/${latest.balanceCheck.verifiedSteps} OK`;
+      } else {
+        document.getElementById('stat-balance').textContent = `${latest.balanceCheck.mismatchCount} Break(s)`;
+      }
+      document.getElementById('stat-net').textContent = latest.meta.netAmountFormatted;
+
+      const warnContainer = document.getElementById('warnings-container');
+      warnContainer.replaceChildren();
+      for (const w of latest.warnings) {
+        warnContainer.appendChild(makeEl('div', 'alert-banner alert-warn', w));
+      }
+      if (latest.meta.formulaEscapedCount > 0 || latest.meta.collapsedMultilineCount > 0 || latest.meta.preambleLinesSkipped > 0) {
+        const infoParts = [];
+        if (latest.meta.preambleLinesSkipped > 0) infoParts.push(`skipped ${latest.meta.preambleLinesSkipped} bank header line(s)`);
+        if (latest.meta.skippedMarkerRowCount > 0) infoParts.push(`stripped ${latest.meta.skippedMarkerRowCount} non-transaction balance row(s)`);
+        if (latest.meta.collapsedMultilineCount > 0) infoParts.push(`flattened ${latest.meta.collapsedMultilineCount} multiline description(s)`);
+        if (latest.meta.formulaEscapedCount > 0) infoParts.push(`escaped ${latest.meta.formulaEscapedCount} spreadsheet formula prefix(es)`);
+        warnContainer.appendChild(makeEl('div', 'alert-banner alert-pass', `Preflight hygiene applied: ${infoParts.join(', ')}.`));
+      }
+
+      const statusBadge = document.getElementById('csv-status-badge');
+      if (latest.warnings.length > 0) {
+        statusBadge.className = 'badge badge-warn';
+        statusBadge.textContent = `${latest.warnings.length} Preflight Notice(s)`;
+      } else {
+        statusBadge.className = 'badge badge-pass';
+        statusBadge.textContent = 'Preflight Clean';
+      }
+
+      const tbody = document.getElementById('csv-preview-tbody');
+      tbody.replaceChildren();
+      for (const r of latest.rows) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', 'mono', String(r.lineNumber)));
+        tr.appendChild(makeEl('td', 'mono', r.date));
+        tr.appendChild(makeEl('td', '', r.description));
+        tr.appendChild(makeEl('td', `num ${r.amountCents < 0 ? 'num-neg' : 'num-pos'}`, r.amountFormatted));
+        tr.appendChild(makeEl('td', 'num num-pos', r.creditFormatted));
+        tr.appendChild(makeEl('td', 'num num-neg', r.debitFormatted));
+        tr.appendChild(makeEl('td', 'mono', r.checkNumber || '—'));
+        tbody.appendChild(tr);
+      }
+
+      const hasRows = latest.rows.length > 0;
+      btnQbo3.disabled = !hasRows;
+      btnQbo4.disabled = !hasRows;
+      btnXero.disabled = !hasRows;
+    }
+
+    function downloadCsv(csvString, suffix) {
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}-${suffix}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-sample-us-cc').addEventListener('click', () => {
+      const fx = CSV_SAMPLE_FIXTURES.US_MESSY_CREDIT_CARD;
+      baseName = fx.fileName.replace(/\.[^.]+$/, '');
+      yearInput.value = String(fx.recommendedOptions.statementYear);
+      dateOrderSelect.value = fx.recommendedOptions.dateOrder;
+      invertChk.checked = fx.recommendedOptions.invertSigns;
+      rawInput.value = fx.content;
+      runNormalizer();
+    });
+
+    document.getElementById('btn-sample-eu-bank').addEventListener('click', () => {
+      const fx = CSV_SAMPLE_FIXTURES.EU_UK_SEMICOLON_SPLIT;
+      baseName = fx.fileName.replace(/\.[^.]+$/, '');
+      yearInput.value = String(fx.recommendedOptions.statementYear);
+      dateOrderSelect.value = fx.recommendedOptions.dateOrder;
+      invertChk.checked = fx.recommendedOptions.invertSigns;
+      rawInput.value = fx.content;
+      runNormalizer();
+    });
+
+    btnNormalize.addEventListener('click', runNormalizer);
+    dateOrderSelect.addEventListener('change', runNormalizer);
+    yearInput.addEventListener('change', runNormalizer);
+    invertChk.addEventListener('change', runNormalizer);
+
+    btnQbo3.addEventListener('click', () => latest && downloadCsv(latest.exports.qbo3ColCsv, 'qbo-3col'));
+    btnQbo4.addEventListener('click', () => latest && downloadCsv(latest.exports.qbo4ColCsv, 'qbo-4col'));
+    btnXero.addEventListener('click', () => latest && downloadCsv(latest.exports.xero6ColCsv, 'xero-6col'));
+
+    function handleFile(file) {
+      if (!file) return;
+      baseName = file.name.replace(/\.[^.]+$/, '');
+      const reader = new FileReader();
+      reader.onload = () => {
+        rawInput.value = String(reader.result || '');
+        runNormalizer();
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFile(e.dataTransfer?.files?.[0]);
+    });
+
+    // Load messy US credit-card sample on start
+    const initFx = CSV_SAMPLE_FIXTURES.US_MESSY_CREDIT_CARD;
+    baseName = initFx.fileName.replace(/\.[^.]+$/, '');
+    yearInput.value = String(initFx.recommendedOptions.statementYear);
+    invertChk.checked = initFx.recommendedOptions.invertSigns;
+    rawInput.value = initFx.content;
+    runNormalizer();
+  </script>
+</body>
+</html>
